@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="jumbotron text-center bg-primary text-white shadow">
+
+    <h1 class="display-4">
+        Welcome to Quiz App
+    </h1>
+
+    <p class="lead">
+        Test your programming knowledge with interactive quizzes
+    </p>
+
+</div>
+
+<h2 class="mb-4 text-center">
+    Quiz Categories
+</h2>
+
+<div class="row">
+
+    {% for category in categories %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-lg border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <h4 class="mb-3">
+
+                    {{ category.name }}
+
+                </h4>
+
+                <a href="{% url 'category_quizzes' category.id %}"
+                   class="btn btn-primary">
+
+                    Explore Quizzes
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

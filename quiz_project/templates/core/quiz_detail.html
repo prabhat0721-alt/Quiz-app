@@ -1,0 +1,116 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    {{ quiz.title }}
+</h2>
+
+<div class="alert alert-warning text-center">
+
+    Time Left:
+    <span id="timer">
+        60
+    </span>
+    seconds
+
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for question in questions %}
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h5>
+                Q{{ forloop.counter }}.
+                {{ question.text }}
+            </h5>
+
+            <hr>
+
+            {% for option in question.options.all %}
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+       type="radio"
+       name="question_{{ question.id }}"
+       value="{{ option.id }}">
+                <label class="form-check-label">
+
+    {{ option.text }}
+
+    {% if score is not None %}
+
+        {% if option.is_correct %}
+
+            <span class="text-success">
+                ✅ Correct Answer
+            </span>
+
+        {% endif %}
+
+    {% endif %}
+
+</label>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    {% if score is not None %}
+
+<div class="alert alert-success">
+
+    Your Score:
+    <strong>
+        {{ score }}/{{ questions|length }}
+    </strong>
+
+</div>
+
+{% endif %}
+
+    <button class="btn btn-primary">
+        Submit Quiz
+    </button>
+
+</form>
+
+<script>
+
+let timeLeft = 60;
+
+let timer = document.getElementById("timer");
+
+let quizForm = document.querySelector("form");
+
+let countdown = setInterval(function(){
+
+    timeLeft--;
+
+    timer.innerText = timeLeft;
+
+    if(timeLeft <= 0){
+
+        clearInterval(countdown);
+
+        alert("Time is up!");
+
+        quizForm.submit();
+    }
+
+}, 1000);
+
+</script>
+
+{% endblock %}

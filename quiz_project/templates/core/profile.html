@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow-lg p-4">
+
+        <div class="text-center">
+
+            <h2 class="mb-3">
+                User Profile
+            </h2>
+
+            <h4>
+                {{ user.username }}
+            </h4>
+
+            <p>
+                {{ user.email }}
+            </p>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+
+                <div class="card p-3 shadow-sm">
+
+                    <h5>
+                        Quizzes Attempted
+                    </h5>
+
+                    <h3>
+    {{ total_attempts }}
+</h3>
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card p-3 shadow-sm">
+
+                    <h5>
+                        Highest Score
+                    </h5>
+
+                    <h3>
+    {{ highest_score }}
+</h3>
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card p-3 shadow-sm">
+
+                    <h5>
+                        Rank
+                    </h5>
+
+                    <h3>
+                        Beginner
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
